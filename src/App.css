@@ -1,0 +1,427 @@
+:root {
+  --primary: #2A2F4F;
+  --secondary: #917FB3;
+  --accent: #E5BEEC;
+  --light-bg: #f8f9fa;
+  --light-bg-secondary: #e9ecef;
+  --dark-bg: #181a1b;
+  --dark-bg-secondary: #1a1c1e;
+  --light-text: #333;
+  --dark-text: #f5f5f5;
+  --light-shadow: rgba(0, 0, 0, 0.1);
+  --dark-shadow: rgba(0, 0, 0, 0.2);
+  --glass-light: rgba(255, 255, 255, 0.9);
+  --glass-dark: rgba(15, 15, 15, 0.8);
+  --glass-blur: 10px;
+  --glass-shadow-light: 0 8px 32px rgba(31, 38, 135, 0.15);
+  --glass-shadow-dark: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Base Styles */
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.light-theme {
+  background: var(--light-bg);
+  color: var(--light-text);
+}
+
+body.dark-theme {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  transition: padding 0.3s ease;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem 0.5rem;
+  }
+}
+
+/* Section Styles */
+section {
+  margin-bottom: 5rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+/* Header Styles */
+header {
+  background: var(--dark-bg-secondary);
+  box-shadow: 0 2px 8px var(--dark-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+header.light-theme {
+  background: var(--light-bg-secondary);
+  box-shadow: 0 2px 8px var(--light-shadow);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--dark-text);
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Hero Section */
+.hero {
+  padding: 6rem 1rem 4rem 1rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.hero.light-theme {
+  background: linear-gradient(to right, #f8fafc, #e2e8f0);
+  color: var(--light-text);
+}
+
+.hero.dark-theme {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+/* Button Styles */
+.btn, .btn-cta {
+  background: var(--primary);
+  color: var(--dark-text);
+  padding: 0.85rem 2rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px var(--dark-shadow);
+}
+
+.btn:hover, .btn-cta:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 4px 16px var(--dark-shadow);
+}
+
+.btn.light-theme, .btn-cta.light-theme {
+  background: white;
+  color: var(--primary);
+  box-shadow: 0 2px 8px var(--light-shadow);
+}
+
+.btn.dark-theme, .btn-cta.dark-theme {
+  background: var(--primary);
+  color: var(--dark-text);
+  box-shadow: 0 2px 8px var(--dark-shadow);
+}
+
+/* Card Styles */
+.card, .certificate-card, .MuiPaper-root {
+  border-radius: 1.25rem;
+  box-shadow: 0 2px 16px var(--dark-shadow);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card:hover, .certificate-card:hover, .MuiPaper-root:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 6px 32px var(--dark-shadow);
+}
+
+.card.light-theme, .certificate-card.light-theme, .MuiPaper-root.light-theme {
+  background: white !important;
+  color: var(--light-text) !important;
+  box-shadow: 0 2px 16px var(--light-shadow);
+}
+
+.card.dark-theme, .certificate-card.dark-theme, .MuiPaper-root.dark-theme {
+  background: var(--dark-bg-secondary) !important;
+  color: var(--dark-text) !important;
+  box-shadow: 0 2px 16px var(--dark-shadow);
+}
+
+/* Certificates Grid */
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.certificate-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.certificate-modal {
+  max-width: 600px;
+  width: 90vw;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  outline: none;
+}
+
+/* Input Styles */
+input, textarea, .MuiInputBase-root {
+  border-radius: 0.5rem !important;
+  border: 1px solid #ccc !important;
+  padding: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, .MuiInputBase-root:focus {
+  border-color: var(--secondary) !important;
+  box-shadow: 0 0 0 2px rgba(145, 127, 179, 0.2);
+}
+
+input.light-theme, textarea.light-theme, .MuiInputBase-root.light-theme {
+  background: white !important;
+  color: var(--light-text) !important;
+  border-color: #ccc !important;
+}
+
+input.dark-theme, textarea.dark-theme, .MuiInputBase-root.dark-theme {
+  background: var(--dark-bg-secondary) !important;
+  color: var(--dark-text) !important;
+  border-color: #444 !important;
+}
+
+/* Button Variants */
+.MuiButton-containedPrimary {
+  background: var(--primary) !important;
+  color: var(--dark-text) !important;
+  transition: all 0.3s ease;
+}
+
+.MuiButton-outlinedPrimary {
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+  transition: all 0.3s ease;
+}
+
+.MuiButton-containedPrimary:hover {
+  background: var(--secondary) !important;
+  transform: translateY(-2px);
+}
+
+.MuiButton-outlinedPrimary:hover {
+  background: rgba(145, 127, 179, 0.1) !important;
+  border-color: var(--secondary) !important;
+}
+
+/* Glassmorphism Effect */
+.glass-card {
+  background: var(--glass-dark);
+  backdrop-filter: blur(var(--glass-blur));
+  border-radius: 15px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.glass-card.light-theme {
+  background: var(--glass-light);
+  box-shadow: var(--glass-shadow-light);
+}
+
+.glass-card.dark-theme {
+  background: var(--glass-dark);
+  box-shadow: var(--glass-shadow-dark);
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-bg-secondary);
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+body.light-theme ::-webkit-scrollbar-track {
+  background: #e0e0e0;
+}
+
+body.light-theme ::-webkit-scrollbar-thumb {
+  background: #9e9e9e;
+}
+
+body.light-theme ::-webkit-scrollbar-thumb:hover {
+  background: #757575;
+}
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: var(--primary);
+  border: none;
+  padding: 1rem;
+  border-radius: 50%;
+  color: var(--dark-text);
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--dark-shadow);
+  transition: all 0.3s ease;
+  font-size: 1.2rem;
+  z-index: 100;
+}
+
+.back-to-top:hover {
+  background-color: var(--secondary);
+  transform: translateY(-3px);
+}
+
+.back-to-top.light-theme {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* About Section */
+.about-section {
+  padding: 4rem 1rem;
+}
+
+.about-container {
+  display: flex;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-image img {
+  width: 250px;
+  height: 250px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Project Card Styles */
+.project-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.tech-stack {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+/* Chip Styles */
+.MuiChip-root {
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+/* Divider Styles */
+.MuiDivider-root {
+  margin: 1.5rem 0;
+  transition: all 0.3s ease;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+  }
+
+  .about-image img {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.8s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+.mt-4 {
+  margin-top: 1.5rem;
+}
+
+.p-4 {
+  padding: 1.5rem;
+}
+
+/* Add any additional component-specific styles here */
